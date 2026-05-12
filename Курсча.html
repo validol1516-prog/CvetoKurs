@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочный магазин "ЦветоКурс"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #fff;
+            color: #ff6b9d;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff9a9e" width="1200" height="600"/><circle fill="%23fecfef" cx="200" cy="150" r="100"/><circle fill="%23fad0c4" cx="800" cy="200" r="120"/><circle fill="%23ffd1ff" cx="1000" cy="400" r="80"/><path fill="%23ff9a9e" d="M300 400 Q500 350 700 450 Q900 500 1100 420"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #c44569;
+        }
+
+        .promotions {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .promo-item {
+            display: inline-block;
+            margin: 0 1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .bouquet-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .bouquet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .bouquet-image {
+            height: 250px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .bouquet-info {
+            padding: 1.5rem;
+        }
+
+        .bouquet-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #c44569;
+        }
+
+        .bouquet-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin: 1rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        .cart {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .order-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🌸 ЦветоКурс </div>
+                <div class="cart-info">
+                    <span>Корзина</span>
+                    <div class="cart-count" id="cartCount">0</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#promotions">Акции</a></li>
+                    <li><a href="#cart">Корзина</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Свежие букеты с доставкой</h1>
+            <p>Закажите цветы уже сегодня - доставка по всему городу за 2 часа!</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="promotions" class="promotions">
+            <h2>🔥 Горячие акции</h2>
+            <div class="promo-item">Скидка 20% на розы</div>
+            <div class="promo-item">Бесплатная доставка от 3000₽</div>
+            <div class="promo-item">Подарок к каждому букету</div>
+        </section>
+
+        <section id="catalog" class="section">
+            <h2>Наш каталог</h2>
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Букеты будут добавлены JS -->
+            </div>
+        </section>
+
+        <section id="cart" class="section">
+            <h2>🛒 Ваша корзина</h2>
+            <div class="cart" id="cartContainer">
+                <p>Корзина пуста</p>
+            </div>
+            <div class="total" id="totalPrice">Итого: 0 ₽</div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="showOrderForm()">Оформить заказ</button>
+        </section>
+
+        <section id="orderForm" class="section hidden">
+            <h2>📋 Оформление заказа</h2>
+            <form class="order-form" id="orderFormElement" onsubmit="completeOrder(event)">
+                <div class="form-group">
+                    <label>Имя и фамилия *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label>Адрес доставки *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий к заказу</label>
+                    <textarea id="comment" rows="2" placeholder="Пожелания к оформлению, время доставки..."></textarea>
+                </div>
+                <button type="submit" class="checkout-btn">Подтвердить заказ</button>
+                <button type="button" class="checkout-btn" onclick="hideOrderForm()" style="background: #6c757d; margin-top: 1rem;">Назад к корзине</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Данные букетов
+        const bouquets = [
+            { id: 1, name: 'Красные розы', price: 2500, emoji: '🌹' },
+            { id: 2, name: 'Белые лилии', price: 3200, emoji: '🌺' },
+            { id: 3, name: 'Полевые цветы', price: 1800, emoji: '🌼' },
+            { id: 4, name: 'Тропические', price: 4500, emoji: '🌺' },
+            { id: 5, name: 'Пионы нежные', price: 3800, emoji: '🌸' },
+            { id: 6, name: 'Микс роз', price: 2900, emoji: '💐' }
+        ];
+
+        // Состояние корзины
+        let cart = [];
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCatalog();
+            updateCartDisplay();
+        });
+
+        // Рендер каталога
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = bouquets.map(bouquet => `
+                <div class="bouquet-card">
+                    <div class="bouquet-image">${bouquet.emoji}</div>
+                    <div class="bouquet-info">
+                        <div class="bouquet-name">${bouquet.name}</div>
+                        <div class="bouquet-price">${formatPrice(bouquet.price)} ₽</div>
+                        <button class="add-to-cart" onclick="addToCart(${bouquet.id})">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Добавление в корзину
+        function addToCart(bouquetId) {
+            const bouquet = bouquets.find(b => b.id === bouquetId);
+            const cartItem = cart.find(item => item.id === bouquetId);
+
+            if (cartItem) {
+                cartItem.quantity += 1;
+            } else {
+                cart.push({ ...bouquet, quantity: 1 });
+            }
+
+            updateCartDisplay();
+            showNotification('Добавлено в корзину!');
+        }
+
+        // Обновление отображения корзины
+        function updateCartDisplay() {
+            const cartContainer = document.getElementById('cartContainer');
+            const cartCount = document.getElementById('cartCount');
+            const totalPrice = document.getElementById('totalPrice');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            totalPrice.textContent = `Итого: ${formatPrice(totalAmount)} ₽`;
+
+            if (totalItems === 0) {
+                cartContainer.innerHTML = '<p>Корзина пуста</p>';
+                checkoutBtn.style.display = 'none';
+            } else {
+                cartContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${formatPrice(item.price)} ₽</small>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="changeQuantity(${item.id}, -1)">−</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                            <button class="qty-btn" onclick="removeFromCart(${item.id})" style="background:#dc3545;color:white;">×</button>
+                        </div>
+                    </div>
+                `).join('');
+                checkoutBtn.style.display = 'block';
+            }
+        }
+
+        // Изменение количества
+        function changeQuantity(bouquetId, delta) {
+            const item = cart.find(item => item.id === bouquetId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== bouquetId);
+                }
+                updateCartDisplay();
+            }
+        }
+
+        // Удаление из корзины
+        function removeFromCart(bouquetId) {
+            cart = cart.filter(item => item.id !== bouquetId);
+            updateCartDisplay();
+        }
+
+        // Форматирование цены
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        // Показать форму заказа
+        function showOrderForm() {
+            document.getElementById('orderForm').classList.remove('hidden');
+            document.getElementById('cart').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Скрыть форму заказа
+        function hideOrderForm() {
+            document.getElementById('orderForm').classList.add('hidden');
+        }
+
+        // Завершение заказа
+        function completeOrder(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('customerName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                comment: document.getElementById('comment').value,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+
+            // Имитация отправки
+            alert(`✅ Заказ успешно оформлен!\n\nВаш заказ №${Date.now().toString().slice(-6)}\nИтого: ${formatPrice(formData.total)} ₽\n\nМы свяжемся с вами в ближайшее время по телефону ${formData.phone}`);
+            
+            // Очистка корзины и формы
+            cart = [];
+            updateCartDisplay();
+            document.getElementById('orderFormElement').reset();
+            hideOrderForm();
+        }
+
+        // Уведомление
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                transform: translateX(400px);
+                transition: transform 0.3s;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
